@@ -18,7 +18,7 @@ const baseGauge: Highcharts.Options = {
   chart: {
     type: "gauge",
     backgroundColor: null,
-    margin: 20,
+    margin: 10,
     height: 300,
   },
 
@@ -30,28 +30,48 @@ const baseGauge: Highcharts.Options = {
     startAngle: -110,
     endAngle: 110,
     background: [
-      {
-        backgroundColor: "#b5bddb",
-        innerRadius: "90%",
-        outerRadius: "100%",
-        shape: "arc",
-      },
+      // {
+      //   backgroundColor: "#b5bddb",
+      //   innerRadius: "90%",
+      //   outerRadius: "100%",
+      //   shape: "arc",
+      // },
     ],
   },
 
   // the value axis
   yAxis: {
-    minorTicks: false,
-    lineWidth: 0,
-    tickWidth: 0,
+    min: 0,
+    max: 5,
+    stops: [
+      // [0, "#00FFA3"], // green
+      [0, "#00FFA3"], // red
+    ],
     labels: {
+      format: '<span class="no-wrap">{value} ETH</span>',
       style: { color: "#b5bddb", fontSize: "1rem" },
       distance: 24,
+      step: 5,
     },
+    minorTicks: false,
+    lineWidth: 1,
+    tickWidth: 2,
+    tickLength: 4,
+    tickInterval: 1,
+    tickPosition: "outside",
   },
 
-  plotOptions: {
-    gauge: {
+  credits: {
+    enabled: false,
+  },
+};
+
+const issuancePerDay: Highcharts.Options = {
+  series: [
+    {
+      type: "gauge",
+      data: [3.23],
+      tooltip: { distance: 100 },
       dial: {
         backgroundColor: "white",
         baseWidth: 5,
@@ -64,78 +84,38 @@ const baseGauge: Highcharts.Options = {
         enabled: false,
       },
     },
-    solidgauge: {
-      dataLabels: {
-        color: "#FFF",
-        x: 0,
-        y: 10,
-        borderColor: "none",
-        useHTML: true,
-      },
-    },
-  },
-};
-
-const issuancePerDay: Highcharts.Options = {
-  yAxis: {
-    min: 0,
-    max: 5,
-    tickAmount: 2,
-    stops: [
-      [0, "#00FFA3"], // green
-      [3000, "#00FFA3"], // red
-    ],
-  },
-
-  credits: {
-    enabled: false,
-  },
-
-  series: [
-    // {
-    //   type: "gauge",
-    //   data: [8000],
-    //   tooltip: { distance: 100 },
-    // },
     {
       type: "solidgauge",
       rounded: true,
       color: "#FF000",
       name: "Issuance per day",
       innerRadius: 90,
-      radius: 100,
-      data: [4],
+      radius: 96,
+      data: [3.23],
       dataLabels: {
+        color: "#FFF",
         y: 32,
-        formatter: function () {
-          if (this.y > 1000000) {
-            const num = Highcharts.numberFormat(this.y / 1000, 3) + "M";
-            return `<span class="font-roboto font-light text-2xl">${num} ETH / min</span>`;
-          } else if (this.y > 1000) {
-            const num = Highcharts.numberFormat(this.y / 1000, 0) + "K";
-            return `<span class="font-roboto font-light text-2xl">${num} ETH / min</span>`;
-          } else {
-            const num = this.y;
-            return `<span class="font-roboto font-light text-2xl">${num} ETH / min</span>`;
-          }
-        },
+        borderColor: "none",
+        useHTML: true,
+        format:
+          '<span class="font-roboto font-light text-lg">{y} ETH / min</span>',
       },
     },
   ],
 };
 
-const IssuanceGauge = () => {
+const BurnGauge = () => {
   return (
-    <div className="w-full bg-blue-tangaroa px-8 py-8">
+    <div className="w-full bg-blue-tangaroa px-4 py-4">
       <HighchartsReact
         highcharts={Highcharts}
         options={_.merge(baseGauge, issuancePerDay)}
       />
-      <p className="flex justify-center font-roboto font-light text-white text-xl -mt-20">
+      <p className="flex justify-center font-roboto font-light text-white text-xl -mt-16 mb-4">
         issuance
       </p>
     </div>
   );
 };
 
-export default IssuanceGauge;
+export default BurnGauge;
