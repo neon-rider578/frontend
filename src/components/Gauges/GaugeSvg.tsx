@@ -4,13 +4,13 @@ import { animated, config, useSpring } from "react-spring";
 import colors from "../../colors";
 
 type GaugeSvgProps = {
-  innerRadius: number;
+  innerRadius?: number;
   progress: number;
   progressFillColor?: string;
 };
 
 const GaugeSvg: FC<GaugeSvgProps> = ({
-  innerRadius = 100,
+  innerRadius = 80,
   progress = 0,
   progressFillColor = colors.spindle,
 }) => {
@@ -64,4 +64,4 @@ const GaugeSvg: FC<GaugeSvgProps> = ({
   );
 };
 
-export default memo(Speedometer);
+export default memo(GaugeSvg);
