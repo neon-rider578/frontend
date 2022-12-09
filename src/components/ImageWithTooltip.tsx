@@ -1,5 +1,5 @@
-import type { StaticImageData } from "next/image";
-import Image from "next/image";
+import type { StaticImageData } from "next/legacy/image";
+import Image from "next/legacy/image";
 import type { FC, RefObject } from "react";
 import { useCallback, useContext, useRef, useState } from "react";
 import Skeleton from "react-loading-skeleton";
@@ -52,22 +52,17 @@ const ImageWithTooltip: FC<ImageWithTooltipProps> = ({
       ) : (
         <div
           ref={imageRef}
-          // onMouseEnter={() =>
-          //   onMouseEnter === undefined ? undefined : onMouseEnter(imageRef)
-          // }
-          // onMouseLeave={() =>
-          //   onMouseLeave === undefined ? undefined : onMouseLeave(imageRef)
-          // }
-          onClick={onMouseEnter === undefined ? undefined : () => onMouseEnter(imageRef)}
-          // className={className}
-          className={`
-              cursor-pointer
-              ${className}
-              ${onMouseEnter !== undefined ? "hover:opacity-60" : ""}
-            `}
+          onMouseEnter={() =>
+            onMouseEnter === undefined ? undefined : onMouseEnter(imageRef)
+          }
+          onMouseLeave={() =>
+            onMouseLeave === undefined ? undefined : onMouseLeave(imageRef)
+          }
+          className={className}
         >
           <Image
             className={`
+              cursor-pointer
               rounded-full active:brightness-125
               md:cursor-auto md:active:brightness-100
               ${onMouseEnter !== undefined ? "hover:opacity-60" : ""}
@@ -78,8 +73,6 @@ const ImageWithTooltip: FC<ImageWithTooltipProps> = ({
             onClick={onClick}
             width={width}
             height={height}
-            quality={40}
-            sizes="40px"
           />
         </div>
       )}
