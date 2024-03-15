@@ -166,12 +166,23 @@ const Marker: FC<MarkerProps> = ({
 type Props = {
   onClickTimeFrame: () => void;
   timeFrame: TimeFrame;
+  blobFees?: boolean;
+  barrierGwei?: number;
 };
 
-const GasMarketWidget: FC<Props> = ({ onClickTimeFrame, timeFrame }) => {
-  const baseFeePerGasStatsTimeFrame = useBaseFeePerGasStatsTimeFrame(timeFrame);
+const GasMarketWidget: FC<Props> = ({
+  onClickTimeFrame,
+  timeFrame,
+  blobFees,
+  barrierGwei,
+}) => {
+  const baseFeePerGasStatsTimeFrame = useBaseFeePerGasStatsTimeFrame(
+    timeFrame,
+    blobFees,
+  );
   // Although the barrier is Gwei, the others are Wei.
-  const barrier = useBaseFeePerGasBarrier().barrier * WEI_PER_GWEI;
+  const baseFeePerGasBarrier = useBaseFeePerGasBarrier();
+  const barrier = (barrierGwei ?? baseFeePerGasBarrier.barrier) * WEI_PER_GWEI;
   const barPaddingFactor = 0.08;
 
   const lowest =
@@ -228,18 +239,20 @@ const GasMarketWidget: FC<Props> = ({ onClickTimeFrame, timeFrame }) => {
   const deltaWidth =
     deltaPercent === undefined ? undefined : `${Math.abs(deltaPercent)}%`;
 
+  const title = blobFees ? "blob gas market" : "gas market";
+
   return (
-    <WidgetErrorBoundary title="gas market">
+    <WidgetErrorBoundary title={title}>
       <WidgetBackground className="flex flex-col gap-y-4">
         <div className="flex justify-between">
-          <LabelText>gas market</LabelText>
+            <LabelText>{ title }</LabelText>
           <TimeFrameIndicator
             timeFrame={timeFrame}
             onClickTimeFrame={onClickTimeFrame}
           />
         </div>
         {!isDataAvailable ? (
-          <div className="flex justify-center items-center h-[96px]">
+          <div className="flex h-[96px] items-center justify-center">
             <LabelText color="text-slateus-300">
               data not yet available
             </LabelText>
